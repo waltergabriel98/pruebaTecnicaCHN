@@ -1,0 +1,12 @@
+
+levantar docker:
+docker compose up -d
+
+ver si hay algo corriendo:
+docker ps
+
+ver si esta apagado:
+docker compose down
+
+borrar todo:
+docker compose down -v
