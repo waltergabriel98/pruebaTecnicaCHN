@@ -34,21 +34,25 @@ Sistema web que se desarrollo para gestionar clientes, solicitudes de préstamos
 
 ## Requisitos previos
 
-Antes de ejecutar el proyecto, se debe tener instalado:
+Tener instalado:
 
-- Java JDK 21
-- Node.js
-- Angular CLI
 - Docker Desktop
 - SQL Server Management Studio
-- Git
 
-## Ejecución de la base de datos
+## Ejecución del proyecto
 
-Desde la carpeta principal del proyecto, ejecutar:
+Desde la carpeta principal del proyecto ejecutar:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
+```
+
+Este comando levanta los siguientes servicios:
+
+```text
+SQL Server  -> localhost:1433
+Backend     -> http://localhost:8080
+Frontend    -> http://localhost:4200
 ```
 
 Luego conectarse desde SQL Server Management Studio con los siguientes datos:
@@ -64,26 +68,6 @@ Después de conectarse a SQL Server, ejecutar el script de base de datos ubicado
 
 ```text
 database/Scripts de base de datos.sql
-```
-
-## Ejecución del backend
-
-Entrar a la carpeta del backend:
-
-```bash
-cd backend
-```
-
-Ejecutar la aplicación Spring Boot:
-
-```bash
-./mvnw spring-boot:run
-```
-
-El backend se ejecuta en:
-
-```text
-http://localhost:8080
 ```
 
 ## Configuración del backend
@@ -112,25 +96,6 @@ spring.jpa.open-in-view=false
 server.port=8080
 ```
 
-## Ejecución del frontend
-
-Entrar a la carpeta del frontend:
-
-```bash
-cd frontend
-```
-
-Instalar dependencias:
-
-```bash
-npm install
-```
-
-Ejecutar Angular:
-
-```bash
-ng serve
-```
 
 El frontend se ejecuta en:
 

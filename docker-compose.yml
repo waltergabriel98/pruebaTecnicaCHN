@@ -11,5 +11,27 @@ services:
     volumes:
       - sqlserver_data:/var/opt/mssql
 
+  backend:
+    build: ./backend
+    container_name: chn-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:sqlserver://sqlserver:1433;databaseName=chn_prestamos;encrypt=true;trustServerCertificate=true"
+      SPRING_DATASOURCE_USERNAME: "sa"
+      SPRING_DATASOURCE_PASSWORD: "Chn2026.*"
+      SPRING_JPA_HIBERNATE_DDL_AUTO: "none"
+    depends_on:
+      - sqlserver
+    restart: on-failure
+
+  frontend:
+    build: ./frontend
+    container_name: chn-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
 volumes:
   sqlserver_data:
